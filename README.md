@@ -1,5 +1,8 @@
 # perf-guardrails
 
+[![CI](https://github.com/iwang-1/perf-guardrails/actions/workflows/ci.yml/badge.svg)](https://github.com/iwang-1/perf-guardrails/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A small React + TypeScript (Vite) app used to practice finding and then *guarding* front-end performance, with Playwright tests that fail when a regression returns.
 
 | Change | Measured (local build, this repo) |
@@ -12,7 +15,7 @@ A small React + TypeScript (Vite) app used to practice finding and then *guardin
 - `scripts/check-budgets.mjs` - computes gzip size of initial JS, largest chunk and total JS from `dist/` and exits non-zero over `budgets.json`. The baseline commit fails it (182 KB vs 80 KB budget); the current commit passes.
 - `tests/perf.spec.ts` (Playwright, headless Chromium) - asserts the charts chunk is not in the initial load, zero row re-renders per keystroke, repeat-visit assets served by the service worker, and a coarse local LCP (<2.5 s) / long-task (<300 ms) check.
 
-```
+```sh
 npm i && npx playwright install chromium
 npm run build && npm run budgets && npm test
 ```
