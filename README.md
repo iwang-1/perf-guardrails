@@ -9,8 +9,8 @@ A small React + TypeScript (Vite) app used to practice finding and then *guardin
 | Service worker, cache-first for hashed `/assets/*` | Repeat visit: every asset response is `fromServiceWorker()` |
 
 ## Guardrails
-- `scripts/check-budgets.mjs` — computes gzip size of initial JS, largest chunk and total JS from `dist/` and exits non-zero over `budgets.json`. The baseline commit fails it (182 KB vs 80 KB budget); the current commit passes.
-- `tests/perf.spec.ts` (Playwright, headless Chromium) — asserts the charts chunk is not in the initial load, zero row re-renders per keystroke, repeat-visit assets served by the service worker, and a coarse local LCP (<2.5 s) / long-task (<300 ms) check.
+- `scripts/check-budgets.mjs` - computes gzip size of initial JS, largest chunk and total JS from `dist/` and exits non-zero over `budgets.json`. The baseline commit fails it (182 KB vs 80 KB budget); the current commit passes.
+- `tests/perf.spec.ts` (Playwright, headless Chromium) - asserts the charts chunk is not in the initial load, zero row re-renders per keystroke, repeat-visit assets served by the service worker, and a coarse local LCP (<2.5 s) / long-task (<300 ms) check.
 
 ```
 npm i && npx playwright install chromium
